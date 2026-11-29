@@ -1,6 +1,9 @@
 package models
 
 import (
+	"slices"
+	"strings"
+
 	"greenlight.dheeraj.net/internal/validator"
 )
 
@@ -20,4 +23,18 @@ func ValidateFilters(v *validator.Validator, f Filters) {
 	v.Check(validator.PermittedValue(f.Sort, f.SortSafelist...), "sort", "invalid sort value")
 }
 
+func (f Filters) sortColumn() string {
+	if !slices.Contains(f.SortSafelist, f.Sort) {
+		panic("unsafe sort parameter: " + f.Sort)
+	}
 
+	return strings.TrimPrefix(f.Sort, "-")
+}
+
+func (f Filters) sortDirection() string {
+	if strings.HasPrefix(f.Sort, "-") {
+		return "DESC"
+	}
+
+	return "ASC"
+}
