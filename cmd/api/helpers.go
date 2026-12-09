@@ -204,13 +204,13 @@ func (app *application) readInt(qs url.Values, key string, defaultValue int, v *
 
 func (app *application) background(fn func()) {
 	app.wg.Go(func() {
-        defer func() {
-            pv := recover()
-            if pv != nil {
-                app.logger.Error(fmt.Sprintf("%v", pv))
-            }
-        }()
+		defer func() {
+			pv := recover()
+			if pv != nil {
+				app.logger.Error(fmt.Sprintf("%v", pv))
+			}
+		}()
 
-        fn()
-    })
+		fn()
+	})
 }
