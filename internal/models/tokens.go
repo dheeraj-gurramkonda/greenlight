@@ -11,15 +11,16 @@ import (
 )
 
 const (
-	ScopeActivation = "activation"
+	ScopeActivation     = "activation"
+	ScopeAuthentication = "authentication"
 )
 
 type Token struct {
-	Plaintext string
-	Hash      []byte
-	UserID    int
-	Expiry    time.Time
-	Scope     string
+	Plaintext string    `json:"token"`
+	Hash      []byte    `json:"-"`
+	UserID    int       `json:"-"`
+	Expiry    time.Time `json:"expiry"`
+	Scope     string    `json:"-"`
 }
 
 func generateToken(userID int, ttl time.Duration, scope string) Token {
@@ -52,7 +53,6 @@ func (m TokenModel) New(userID int, ttl time.Duration, scope string) (Token, err
 	return token, err
 }
 
-// insert() adds the data for a specific token to the tokens table.
 func (m TokenModel) insert(token Token) error {
 	query := `
         INSERT INTO tokens (hash, user_id, expiry, scope) 
