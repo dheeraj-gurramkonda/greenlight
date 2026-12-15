@@ -126,14 +126,14 @@ func (app *application) requireActivatedUser(next http.HandlerFunc) http.Handler
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		authenticatedUser, found := app.contextGetAuthenticatedUser(r)
 		if !found {
-            app.authenticationRequiredResponse(w, r)
-            return
-        }
-		
+			app.authenticationRequiredResponse(w, r)
+			return
+		}
+
 		if !authenticatedUser.Activated {
-            app.inactiveAccountResponse(w, r)
-            return
-        }
+			app.inactiveAccountResponse(w, r)
+			return
+		}
 
 		next.ServeHTTP(w, r)
 	})
