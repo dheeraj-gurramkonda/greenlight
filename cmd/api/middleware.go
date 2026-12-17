@@ -246,7 +246,7 @@ func (app *application) metrics(next http.Handler) http.Handler {
 
 		mw := newMetricsResponseWriter(w)
 
-		next.ServeHTTP(w, r)
+		next.ServeHTTP(mw, r)
 
 		totalResponsesSent.Add(1)
 
