@@ -75,7 +75,7 @@ func (app *application) readJSON(w http.ResponseWriter, r *http.Request, dst any
 		case errors.As(err, &synErr):
 			return convertSyntacticErrorToBadRequest(synErr)
 
-		case errors.As(err, &semErr):
+		case errors.As(err, &semErr) && isClientSemanticError(semErr):
 			return convertSemanticErrorToBadRequest(semErr)
 
 		default:
