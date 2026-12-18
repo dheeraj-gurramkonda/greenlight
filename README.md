@@ -1,18 +1,5 @@
 <div align="center">
 
-# 🎬 Greenlight
-
-**A production-style JSON REST API for managing movie information, written in Go.**
-
-![Go](https://img.shields.io/badge/Go-1.2x-00ADD8?logo=go&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![API](https://img.shields.io/badge/API-REST%2FJSON-green)
-![Status](https://img.shields.io/badge/status-complete-brightgreen)
-
-[Live API](https://greenlight.dheeraj.net/v1/healthcheck) · [Endpoints](#api-endpoints) · [Getting Started](#getting-started) · [Deployment](#deployment)
-
-</div>
-
 ---
 
 ## About
@@ -42,17 +29,17 @@ I built it while working through Alex Edwards' *Let's Go Further*, with the goal
 
 ## Tech Stack
 
-| Area | Choice |
-| --- | --- |
-| Language | Go |
-| Router | [`julienschmidt/httprouter`](https://github.com/julienschmidt/httprouter) |
-| Database | PostgreSQL (`pgx` driver) |
-| Migrations | [`golang-migrate`](https://github.com/golang-migrate/migrate) |
-| Auth | Bearer tokens (SHA-256 hashed at rest), bcrypt passwords |
-| Email | SMTP via [`go-mail`](https://github.com/wneessen/go-mail) with HTML/text templates |
-| Rate limiting | `golang.org/x/time/rate` |
-| Reverse proxy | Caddy |
-| Hosting | Ubuntu server with `systemd` |
+| Area          | Choice                                                                              |
+| ------------- | ----------------------------------------------------------------------------------- |
+| Language      | Go                                                                                  |
+| Router        | [`julienschmidt/httprouter`](https://github.com/julienschmidt/httprouter)          |
+| Database      | PostgreSQL (`pgx` driver)                                                         |
+| Migrations    | [`golang-migrate`](https://github.com/golang-migrate/migrate)                      |
+| Auth          | Bearer tokens (SHA-256 hashed at rest), bcrypt passwords                            |
+| Email         | SMTP via [`go-mail`](https://github.com/wneessen/go-mail) with HTML/text templates |
+| Rate limiting | `golang.org/x/time/rate`                                                          |
+| Reverse proxy | Caddy                                                                               |
+| Hosting       | Ubuntu server with `systemd`                                                      |
 
 ## Project Structure
 
@@ -142,40 +129,40 @@ curl localhost:4000/v1/healthcheck
 
 All settings are command-line flags (run `go run ./cmd/api -help` for the full list).
 
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-port` | `4000` | API server port |
-| `-env` | `development` | Environment (`development` / `staging` / `production`) |
-| `-db-dsn` | none | PostgreSQL DSN |
-| `-db-max-open-conns` | `25` | Max open DB connections |
-| `-db-max-idle-conns` | `25` | Max idle DB connections |
-| `-db-max-idle-time` | `15m` | Max connection idle time |
-| `-limiter-enabled` | `true` | Enable rate limiting |
-| `-limiter-rps` | `2` | Requests per second per client |
-| `-limiter-burst` | `4` | Burst size |
-| `-smtp-host` / `-smtp-port` | none | SMTP server details |
-| `-smtp-username` / `-smtp-password` | none | SMTP credentials |
-| `-smtp-sender` | `Greenlight <no-reply@greenlight.dheeraj.net>` | Email sender |
-| `-cors-trusted-origins` | none | Space-separated list of allowed origins |
-| `-version` | `false` | Print version and exit |
+| Flag                                    | Default                                          | Description                                                  |
+| --------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| `-port`                               | `4000`                                         | API server port                                              |
+| `-env`                                | `development`                                  | Environment (`development` / `staging` / `production`) |
+| `-db-dsn`                             | none                                             | PostgreSQL DSN                                               |
+| `-db-max-open-conns`                  | `25`                                           | Max open DB connections                                      |
+| `-db-max-idle-conns`                  | `25`                                           | Max idle DB connections                                      |
+| `-db-max-idle-time`                   | `15m`                                          | Max connection idle time                                     |
+| `-limiter-enabled`                    | `true`                                         | Enable rate limiting                                         |
+| `-limiter-rps`                        | `2`                                            | Requests per second per client                               |
+| `-limiter-burst`                      | `4`                                            | Burst size                                                   |
+| `-smtp-host` / `-smtp-port`         | none                                             | SMTP server details                                          |
+| `-smtp-username` / `-smtp-password` | none                                             | SMTP credentials                                             |
+| `-smtp-sender`                        | `Greenlight <no-reply@greenlight.dheeraj.net>` | Email sender                                                 |
+| `-cors-trusted-origins`               | none                                             | Space-separated list of allowed origins                      |
+| `-version`                            | `false`                                        | Print version and exit                                       |
 
 ## API Endpoints
 
-| Method | URL | Permission | Description |
-| --- | --- | --- | --- |
-| `GET` | `/v1/healthcheck` | public | Service status and version |
-| `POST` | `/v1/users` | public | Register a new user |
-| `PUT` | `/v1/users/activated` | public | Activate a user with an emailed token |
-| `PUT` | `/v1/users/password` | public | Reset password using a reset token |
-| `POST` | `/v1/tokens/authentication` | public | Get an authentication token |
-| `POST` | `/v1/tokens/activation` | public | Request a new activation token |
-| `POST` | `/v1/tokens/password-reset` | public | Request a password reset token |
-| `GET` | `/v1/movies` | `movies:read` | List movies (filter, sort, paginate) |
-| `POST` | `/v1/movies` | `movies:write` | Create a movie |
-| `GET` | `/v1/movies/:id` | `movies:read` | Show a movie |
-| `PATCH` | `/v1/movies/:id` | `movies:write` | Partially update a movie |
-| `DELETE` | `/v1/movies/:id` | `movies:write` | Delete a movie |
-| `GET` | `/debug/vars` | none (restrict in production) | Application metrics |
+| Method     | URL                           | Permission                    | Description                           |
+| ---------- | ----------------------------- | ----------------------------- | ------------------------------------- |
+| `GET`    | `/v1/healthcheck`           | public                        | Service status and version            |
+| `POST`   | `/v1/users`                 | public                        | Register a new user                   |
+| `PUT`    | `/v1/users/activated`       | public                        | Activate a user with an emailed token |
+| `PUT`    | `/v1/users/password`        | public                        | Reset password using a reset token    |
+| `POST`   | `/v1/tokens/authentication` | public                        | Get an authentication token           |
+| `POST`   | `/v1/tokens/activation`     | public                        | Request a new activation token        |
+| `POST`   | `/v1/tokens/password-reset` | public                        | Request a password reset token        |
+| `GET`    | `/v1/movies`                | `movies:read`               | List movies (filter, sort, paginate)  |
+| `POST`   | `/v1/movies`                | `movies:write`              | Create a movie                        |
+| `GET`    | `/v1/movies/:id`            | `movies:read`               | Show a movie                          |
+| `PATCH`  | `/v1/movies/:id`            | `movies:write`              | Partially update a movie              |
+| `DELETE` | `/v1/movies/:id`            | `movies:write`              | Delete a movie                        |
+| `GET`    | `/debug/vars`               | none (restrict in production) | Application metrics                   |
 
 ### Example requests
 
@@ -230,12 +217,12 @@ curl -H "Authorization: Bearer <AUTH_TOKEN>" \
 
 **Query parameters for `GET /v1/movies`**
 
-| Param | Example | Notes |
-| --- | --- | --- |
-| `title` | `?title=black+panther` | Full-text search |
-| `genres` | `?genres=action,adventure` | Comma-separated, must match all |
-| `sort` | `?sort=-year` | Prefix `-` for descending; supports `id`, `title`, `year`, `runtime` |
-| `page` / `page_size` | `?page=2&page_size=10` | Defaults: 1 / 20 (max 100) |
+| Param                    | Example                      | Notes                                                                          |
+| ------------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
+| `title`                | `?title=black+panther`     | Full-text search                                                               |
+| `genres`               | `?genres=action,adventure` | Comma-separated, must match all                                                |
+| `sort`                 | `?sort=-year`              | Prefix `-` for descending; supports `id`, `title`, `year`, `runtime` |
+| `page` / `page_size` | `?page=2&page_size=10`     | Defaults: 1 / 20 (max 100)                                                     |
 
 ## Development
 
@@ -290,7 +277,4 @@ make production/deploy/api
 
 This project follows the API built in [*Let's Go Further*](https://lets-go-further.alexedwards.net/) by Alex Edwards. Many thanks for an excellent, thorough book.
 
-## Author
-
-**Dheeraj**
-GitHub: [@<your-username>](https://github.com/<your-username>)
+[<your-username></your>](<https://github.com/<your-username>>)
