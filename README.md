@@ -277,4 +277,7 @@ make production/deploy/api
 
 This project follows the API built in [*Let's Go Further*](https://lets-go-further.alexedwards.net/) by Alex Edwards. Many thanks for an excellent, thorough book.
 
-[<your-username></your>](<https://github.com/<your-username>>)
+## Author
+
+**Dheeraj**
+GitHub: [@dheeraj-gurramkonda](<[[https://github.com/your-username<](<%5Bhttps://github.com/your-username%3C>)
