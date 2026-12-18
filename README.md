@@ -12,7 +12,6 @@
 </p>
 
 <p align="center">
-  <a href="https://greenlight.dheeraj.net/v1/healthcheck">Live API</a> ·
   <a href="#api-endpoints">Endpoints</a> ·
   <a href="#getting-started">Getting Started</a> ·
   <a href="#deployment">Deployment</a>
@@ -187,28 +186,28 @@ All settings are command-line flags (run `go run ./cmd/api -help` for the full l
 **Register a user**
 
 ```bash
-curl -X POST https://greenlight.dheeraj.net/v1/users \
+curl -X POST http://localhost:4000/v1/users \
   -d '{"name": "Alice", "email": "alice@example.com", "password": "pa55word123"}'
 ```
 
 **Activate the account** (token arrives by email)
 
 ```bash
-curl -X PUT https://greenlight.dheeraj.net/v1/users/activated \
+curl -X PUT http://localhost:4000/v1/users/activated \
   -d '{"token": "<ACTIVATION_TOKEN>"}'
 ```
 
 **Authenticate**
 
 ```bash
-curl -X POST https://greenlight.dheeraj.net/v1/tokens/authentication \
+curl -X POST http://localhost:4000/v1/tokens/authentication \
   -d '{"email": "alice@example.com", "password": "pa55word123"}'
 ```
 
 **Create a movie**
 
 ```bash
-curl -X POST https://greenlight.dheeraj.net/v1/movies \
+curl -X POST http://localhost:4000/v1/movies \
   -H "Authorization: Bearer <AUTH_TOKEN>" \
   -d '{"title": "Moana", "year": 2016, "runtime": "107 mins", "genres": ["animation", "adventure"]}'
 ```
@@ -217,7 +216,7 @@ curl -X POST https://greenlight.dheeraj.net/v1/movies \
 
 ```bash
 curl -H "Authorization: Bearer <AUTH_TOKEN>" \
-  "https://greenlight.dheeraj.net/v1/movies?title=panda&genres=adventure&sort=-year&page=1&page_size=5"
+  "http://localhost:4000/v1/movies?title=panda&genres=adventure&sort=-year&page=1&page_size=5"
 ```
 
 ```json
@@ -259,15 +258,23 @@ make build/api            # build local + linux/amd64 binaries into ./bin
 
 ## Deployment
 
-The API is deployed on an Ubuntu server and served at **https://greenlight.dheeraj.net**.
+The deployment setup is documented and was tested on an Ubuntu Linux virtual machine, following the production approach from the book. It is not currently hosted on a public domain.
 
-- The binary is cross-compiled with `make build/api` (version stamped from git)
+- The binary is cross-compiled for Linux with `make build/api` (version stamped from git)
 - Runs as a `systemd` service under a dedicated, unprivileged user
-- Caddy acts as a reverse proxy and handles TLS certificates automatically
+- Caddy acts as a reverse proxy in front of the API (automatic HTTPS when pointed at a public domain)
 - Migrations are applied on the server before each release
 - Firewall allows only SSH, HTTP and HTTPS
 
-Deploy with:
+Example Caddyfile for a plain-HTTP setup:
+
+```
+:80 {
+    reverse_proxy localhost:4000
+}
+```
+
+Deploy to a server with:
 
 ```bash
 make production/deploy/api
@@ -286,6 +293,7 @@ make production/deploy/api
 ## Roadmap
 
 - [ ] Add integration tests with `testcontainers`
+- [ ] Deploy publicly with a custom domain and HTTPS
 - [ ] Containerize with Docker and add Docker Compose for local setup
 - [ ] CI/CD pipeline with GitHub Actions (lint, test, build, deploy)
 - [ ] OpenAPI / Swagger documentation
