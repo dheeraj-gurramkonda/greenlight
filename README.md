@@ -91,7 +91,7 @@ I built it while working through Alex Edwards' *Let's Go Further*, with the goal
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/<your-username>/greenlight.git
+git clone https://github.com/dheeraj-gurramkonda/greenlight.git
 cd greenlight
 ```
 
@@ -298,4 +298,4 @@ This project follows the API built in [*Let's Go Further*](https://lets-go-furth
 ## Author
 
 **Dheeraj**
-GitHub: [@<your-username>](https://github.com/<your-username>)
+GitHub: [@dheeraj-gurramkonda](https://github.com/dheeraj-gurramkonda)
