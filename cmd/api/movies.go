@@ -106,6 +106,18 @@ func (app *application) updateMovieHandler(w http.ResponseWriter, r *http.Reques
 		Genres  []string        `json:"genres"`
 	}
 
+	err = app.readJSON(w, r, &input)
+	if err != nil {
+		var badRequestErr *badRequestError
+		switch {
+		case errors.As(err, &badRequestErr):
+			app.badRequestResponse(w, r, err)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
 	if input.Title != nil {
 		movie.Title = *input.Title
 	}

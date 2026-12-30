@@ -71,6 +71,8 @@ func (app *application) rateLimit(next http.Handler) http.Handler {
 			}
 		}
 
+		clients[ip].lastSeen = time.Now()
+
 		if !clients[ip].limiter.Allow() {
 			mu.Unlock()
 			app.rateLimitExceededResponse(w, r)
