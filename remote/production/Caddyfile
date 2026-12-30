@@ -1,5 +1,3 @@
-# Set the email address that should be used to contact you if there is a problem with 
-# your TLS certificates.
 {
   email you@example.com
 }

@@ -42,7 +42,7 @@ I built it while working through Alex Edwards' *Let's Go Further*, with the goal
 - **CORS**: configurable trusted origins
 - **Metrics**: runtime and request metrics exposed with `expvar` at `/debug/vars`
 - **Developer tooling**: Makefile targets, `go vet`, `staticcheck`, module verification and vendoring
-- **Production deployment**: cross-compiled binary, `systemd` service, Caddy reverse proxy with automatic HTTPS
+- **Production deployment**: cross-compiled binary, `systemd` service, Caddy reverse proxy
 
 ## Tech Stack
 
@@ -56,7 +56,7 @@ I built it while working through Alex Edwards' *Let's Go Further*, with the goal
 | Email | SMTP via [`go-mail`](https://github.com/wneessen/go-mail) with HTML/text templates |
 | Rate limiting | `golang.org/x/time/rate` |
 | Reverse proxy | Caddy |
-| Hosting | Ubuntu server with `systemd` |
+| Hosting | DigitalOcean (Ubuntu 24.04) with `systemd` |
 
 ## Project Structure
 
@@ -71,7 +71,7 @@ I built it while working through Alex Edwards' *Let's Go Further*, with the goal
 │   ├── validator/          # validation helpers
 │   └── vcs/                # build version helper
 ├── migrations/             # up/down SQL migration files
-├── remote/                 # production configs (systemd unit, Caddyfile)
+├── remote/                 # server setup script, systemd unit, Caddyfile
 ├── Makefile
 ├── go.mod
 └── go.sum
@@ -258,27 +258,51 @@ make build/api            # build local + linux/amd64 binaries into ./bin
 
 ## Deployment
 
-The deployment setup is documented and was tested on an Ubuntu Linux virtual machine, following the production approach from the book. It is not currently hosted on a public domain.
-
-- The binary is cross-compiled for Linux with `make build/api` (version stamped from git)
-- Runs as a `systemd` service under a dedicated, unprivileged user
-- Caddy acts as a reverse proxy in front of the API (automatic HTTPS when pointed at a public domain)
-- Migrations are applied on the server before each release
-- Firewall allows only SSH, HTTP and HTTPS
-
-Example Caddyfile for a plain-HTTP setup:
+The API was deployed to an Ubuntu 24.04 DigitalOcean Droplet and served over plain HTTP on the server’s IP. It is not kept online, and a custom domain with HTTPS is not set up yet.
 
 ```
-:80 {
-    reverse_proxy localhost:4000
-}
+Client → Caddy (:80) → API (:4000) → PostgreSQL
 ```
 
-Deploy to a server with:
+- The binary is cross-compiled for Linux with `make build/api`
+- The API runs as a `systemd` service under the `greenlight` user
+- Caddy reverse-proxies requests to the API and blocks `/debug/*`
+- Migrations are applied on the server during each deploy
+- UFW allows only SSH, HTTP and HTTPS
 
-```bash
-make production/deploy/api
-```
+### Deploy your own
+
+1. Create an Ubuntu 24.04 server with your SSH key added.
+2. Set your server IP in the Makefile and in `remote/production/Caddyfile`:
+
+   ```
+   http://YOUR_SERVER_IP {
+       respond /debug/* "Not Permitted" 403
+       reverse_proxy localhost:4000
+   }
+   ```
+
+3. Provision the server. This installs PostgreSQL, Caddy and `migrate`, then reboots.
+
+   ```bash
+   rsync -rP --delete ./remote/setup root@YOUR_SERVER_IP:/root
+   ssh -t root@YOUR_SERVER_IP "bash /root/setup/01.sh"
+   ```
+
+4. Build and deploy.
+
+   ```bash
+   make build/api
+   make production/deploy/api
+   ```
+
+5. Verify.
+
+   ```bash
+   curl http://YOUR_SERVER_IP/v1/healthcheck
+   ```
+
+If your SSH key has a custom filename, add it to `~/.ssh/config` as the `IdentityFile` for your server.
 
 ## What I Learned
 
